@@ -220,6 +220,7 @@ const DUE_NAMES = [
       "echeance|delai|date limite|a rendre",
       "scadenza|scadenze|data limite",
       "vencimiento|fecha limite|plazo",
+      "prazo|vencimento|data de entrega",
       "截止|到期|期限",
     ].join("|"),
   ),
