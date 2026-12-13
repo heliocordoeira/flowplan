@@ -16,6 +16,7 @@ import { textLocale } from "@/lib/i18n";
 import { streamAiFrom } from "@/lib/ai/client";
 import { DeviceAiError, deviceErrorText, runOnDevice, runRouted } from "@/lib/ai/device";
 import { deviceWriteFits, deviceWritePrompt } from "@/lib/ai/device-prompts";
+import { toAiLocale } from "@/lib/ai/prompts";
 import { captureImprovable, captureImproveChanged, captureImproveSource, lostCaptureTokens, parseCaptureImprove, type CaptureText } from "@/lib/capture-improve";
 import { useLocale, useT } from "./i18n";
 import { Modal } from "./ui";
@@ -253,7 +254,7 @@ export function QuickCapture({
 // the server's (POST /api/ai/write).
 function useImprove(database: string, online: boolean) {
   const t = useT();
-  const locale = textLocale(useLocale());
+  const locale = toAiLocale(textLocale(useLocale()));
   const route = useAiRoute("write", database || null);
   const routeRef = useRef(route);
   routeRef.current = route;

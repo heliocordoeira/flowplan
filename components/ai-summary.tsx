@@ -14,7 +14,7 @@ import { ArrowClockwise, CheckSquare, Copy, Info, Sparkle, Stop, X } from "@phos
 import { textLocale } from "@/lib/i18n";
 import { streamAiFrom } from "@/lib/ai/client";
 import { aiMarkdownToHtml } from "@/lib/ai/insert";
-import { cleanAnswer, parseSummary } from "@/lib/ai/prompts";
+import { cleanAnswer, parseSummary, toAiLocale } from "@/lib/ai/prompts";
 import { aiCanInsert, aiInsertInto, aiReadOpen } from "@/lib/ai/editor-bridge";
 import { DeviceAiError, deviceErrorText, deviceSummary, deviceSummaryFits, runRouted } from "@/lib/ai/device";
 import { flushOpenDocuments } from "@/lib/document-flush";
@@ -47,7 +47,7 @@ export const summaryChecklist = (answer: string) =>
 
 function AiSummaryBody({ target }: { target: AiSummaryTarget }) {
   const t = useT();
-  const locale = textLocale(useLocale());
+  const locale = toAiLocale(textLocale(useLocale()));
   const controller = useRef<AbortController | null>(null);
   const [answer, setAnswer] = useState("");
   const [phase, setPhase] = useState<"running" | "done" | "error">("running");

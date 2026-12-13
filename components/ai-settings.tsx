@@ -13,6 +13,7 @@ import { Select } from "./select";
 import { EmptyState, SaveBar, SaveState, SettingGroup, SettingRow, Switch, SwitchRow, useSaveState } from "./settings-ui";
 import { AdminStatus, FixLink, type StatusItem } from "./settings/admin/parts";
 import { textLocale } from "@/lib/i18n";
+import { toAiLocale } from "@/lib/ai/prompts";
 import { serverMessage } from "@/lib/server-message";
 import {
   AI_DEFAULTS,
@@ -948,7 +949,7 @@ function DeviceAiSettings({
   readOnly?: boolean;
 }) {
   const t = useT();
-  const locale = textLocale(useLocale());
+  const locale = toAiLocale(textLocale(useLocale()));
   const state = useDeviceAi(view.instance.device);
   const reason = view.instance.device ? deviceReason(state, locale) : null;
   const [lineDe, lineEn] = DEVICE_REASON_TEXT[reason || "available"];

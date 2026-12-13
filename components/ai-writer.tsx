@@ -24,7 +24,7 @@ import { textLocale } from "@/lib/i18n";
 import { streamAiFrom } from "@/lib/ai/client";
 import { aiInsertTransaction, aiMarkdownToHtml, selectionText, type AiInsertMode } from "@/lib/ai/insert";
 import { decodeLinkTargets, linkedTargets, LINKS_HEADER, LINKS_STORAGE_KEY, type LinkTarget } from "@/lib/ai/links";
-import { defaultTranslateTarget, WRITE_ACTIONS, WRITE_LANGUAGES, WRITE_TONES, type WriteAction, type WriteLanguage, type WriteTone } from "@/lib/ai/prompts";
+import { defaultTranslateTarget, toAiLocale, WRITE_ACTIONS, WRITE_LANGUAGES, WRITE_TONES, type WriteAction, type WriteLanguage, type WriteTone } from "@/lib/ai/prompts";
 import { aiTarget, setAiTarget } from "@/lib/ai/target";
 import { useLocale, useT } from "./i18n";
 import { AiProviderFooter, DeviceAiChip, useAi, useAiRoute } from "./ai-context";
@@ -90,7 +90,7 @@ export function AiWriter({
   encrypted?: boolean;
 }) {
   const t = useT();
-  const locale = textLocale(useLocale());
+  const locale = toAiLocale(textLocale(useLocale()));
   const box = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   const controller = useRef<AbortController | null>(null);

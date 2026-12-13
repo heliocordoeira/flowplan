@@ -20,7 +20,7 @@ export const LANGUAGES = {
   fr: { name: "Français", tag: "fr-FR", flag: "🇫🇷" },
   zh: { name: "简体中文", tag: "zh-CN", flag: "🇨🇳" },
   ru: { name: "Русский", tag: "ru-RU", flag: "🇷🇺" },
-  "pt-BR": { name: "Português (Brasil)", tag: "pt-BR", flag: "🇧🇷" },
+  pt: { name: "Português (Brasil)", tag: "pt-BR", flag: "🇧🇷" },
 } as const;
 export type Locale = keyof typeof LANGUAGES;
 // Catalogues being translated at translate.flowplan.org that are not offered

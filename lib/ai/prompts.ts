@@ -11,6 +11,10 @@ import type { PromptLink } from "./links";
 import type { AiRunInput } from "./run";
 
 export type AiLocale = "de" | "en" | "fr" | "zh" | "ru";
+// The assistant does not speak every interface language yet (TextLocale,
+// lib/i18n.ts) -- pt falls back to English until it does.
+const AI_LOCALES: readonly AiLocale[] = ["de", "en", "fr", "zh", "ru"];
+export const toAiLocale = (locale: string): AiLocale => (AI_LOCALES as readonly string[]).includes(locale) ? (locale as AiLocale) : "en";
 // Languages the answers are written in (a superset of the interface's: any
 // WRITE_LANGUAGES entry may be the language of the text being worked on).
 export type TextLanguage = "de" | "en" | "fr" | "zh" | "ru";
