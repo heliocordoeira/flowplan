@@ -20,13 +20,14 @@ export const LANGUAGES = {
   fr: { name: "Français", tag: "fr-FR", flag: "🇫🇷" },
   zh: { name: "简体中文", tag: "zh-CN", flag: "🇨🇳" },
   ru: { name: "Русский", tag: "ru-RU", flag: "🇷🇺" },
+  "pt-BR": { name: "Português (Brasil)", tag: "pt-BR", flag: "🇧🇷" },
 } as const;
 export type Locale = keyof typeof LANGUAGES;
 // Catalogues being translated at translate.flowplan.org that are not offered
 // yet: their file in locales/ gets every new text (npm run i18n), but the
 // language joins LANGUAGES only once most of it is translated (about 80 %) –
 // until then nobody sees a half-English interface. Russian joined in #422.
-export const IN_TRANSLATION: readonly string[] = ["pt-BR"];
+export const IN_TRANSLATION: readonly string[] = [];
 // The language of the texts: "en-US" → "en".
 export type TextLocale = Exclude<Locale, `${string}-${string}`>;
 // The language path of docs.flowplan.org for a UI language (#367): German,
