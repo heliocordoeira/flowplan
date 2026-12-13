@@ -189,11 +189,12 @@ const DONE_WORDS = new RegExp(
       "completato|completata|fatto|fatta|chiuso|chiusa|risolto|risolta",
       "hecho|hecha|terminado|terminada|cerrado|cerrada|completado|completada|resuelto|resuelta",
       "已完成|完成|已关闭|已解决|已结束",
+      "feito|feita|concluido|concluida|finalizado|finalizada|resolvido|resolvida|fechado|fechada|encerrado|encerrada",
     ].join("|") +
     ")$",
 );
 const isDoneWord = (option: string) => DONE_WORDS.test(plainName(option));
-const DONE_CHECKBOX = /erledigt|done|fertig|abgeschlossen|termine|fait|fini|hecho|fatto|completato|完成/;
+const DONE_CHECKBOX = /erledigt|done|fertig|abgeschlossen|termine|fait|fini|hecho|fatto|completato|完成|feito|concluido|finalizado/;
 
 // The effective rule for "done": the configured one, otherwise a status
 // property with an option like "Erledigt"/"Done", otherwise a checkbox
